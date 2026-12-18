@@ -77,6 +77,7 @@ SELECT DISTINCT(a.Country), Count(a.CustomerID) as Number_Of_Customers, Sum(b.To
                                                                                                     when a.country = 'France' or a.country = 'Germany' or a.country = 'Spain' or a.country = 'Poland' or a.country = 'United Kingdom' or a.country = 'Portugal' or a.country = 'Czech Republic' or a.country = 'Austria' or a.country = 'Hungary' or a.country = 'Finland' or a.country = 'Belgium' or a.country = 'Italy' or a.country = 'Sweden' or a.country = 'Denmark' or a.country = 'Norway' or a.country = 'Netherlands' or a.country = 'Ireland' then 'Europe'
 																									else 'Asia' end as Region
 from chinook.customers as a, chinook.invoices as b
+WHERE a.customerID = b.customerID
 GROUP BY Country
 ORDER BY Total desc;
 
@@ -88,6 +89,7 @@ SELECT Count(b.InvoiceID) as Number_Of_Orders, Sum(b.Total) as Total, case when 
                                                                                                     when a.country = 'France' or a.country = 'Germany' or a.country = 'Spain' or a.country = 'Poland' or a.country = 'United Kingdom' or a.country = 'Portugal' or a.country = 'Czech Republic' or a.country = 'Austria' or a.country = 'Hungary' or a.country = 'Finland' or a.country = 'Belgium' or a.country = 'Italy' or a.country = 'Sweden' or a.country = 'Denmark' or a.country = 'Norway' or a.country = 'Netherlands' or a.country = 'Ireland' then 'Europe'
 																									else 'Asia' end as Region
 from chinook.customers as a, chinook.invoices as b
+WHERE a.customerID = b.customerID
 GROUP BY Region
 ORDER BY Total desc;
 
